@@ -1,0 +1,328 @@
+/* --- Configurações de Variáveis --- */
+:root {
+    --primary-color: #a504d1;
+    --secondary-color: #1e1e1e;
+    --accent-color: #39e6e9;
+    --background-dark: #121212;
+    --text-white: #f5f5f5;
+    --text-muted: #a0a0a0;
+    --error-color: #ff3333;
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--background-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Barra de Navegação (Menu) --- */
+.navbar {
+    background-color: var(--secondary-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #2d2d2d;
+}
+
+.logo-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-white);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-white);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* --- Seções Principais --- */
+.hero-section {
+    min-height: calc(100vh - 150px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text h1 span {
+    color: var(--primary-color);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+/* --- Componentes de Botão --- */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: transform 0.2s, background 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    margin-right: 1rem;
+}
+
+.btn-primary:hover {
+    background-color: #53dae7;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-white);
+    border: 2px solid var(--text-muted);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-white);
+    transform: translateY(-2px);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* --- Grades de Conteúdo --- */
+.page-content {
+    padding: 4rem 0;
+}
+
+.page-content h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+}
+
+.skills-box {
+    background-color: var(--secondary-color);
+    padding: 2rem;
+    border-radius: 6px;
+}
+
+.skills-list {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.skills-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #333;
+    color: var(--text-muted);
+}
+
+/* Transição Dinâmica nos Cards de Projetos */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.project-card {
+    background-color: var(--secondary-color);
+    border: 1px solid #2d2d2d;
+    border-radius: 8px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(0, 122, 204, 0.2);
+}
+
+.tech-tag {
+    display: inline-block;
+    background-color: #2d2d2d;
+    color: var(--accent-color);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+
+/* --- Formulários e Sistema de Mensagem --- */
+.form-wrapper {
+    max-width: 600px;
+    background-color: var(--secondary-color);
+    padding: 2.5rem;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #2d2d2d;
+    border: 1px solid #444;
+    color: var(--text-white);
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    display: none;
+    margin-top: 0.4rem;
+}
+
+.success-box {
+    background-color: rgba(221, 0, 255, 0.1);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    padding: 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+    display: none;
+    text-align: center;
+}
+
+/* --- Rodapé --- */
+.main-footer {
+    background-color: #0b0b0b;
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* --- Regras de Responsividade --- */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Revela o botão hambúrguer */
+    }
+
+    /* Menu Oculto/Exibido via JS */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--secondary-color);
+        border-bottom: 2px solid #2d2d2d;
+        padding: 1rem 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        margin: 1rem 0 1rem 2rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        
+    }
+    
+.
+.about-text p {
+    margin-bottom: 1.5rem; 
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+
+.linkedin-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px dashed var(--primary-color);
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.linkedin-link:hover {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+}
